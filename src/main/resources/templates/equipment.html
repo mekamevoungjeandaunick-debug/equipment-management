@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipment Management</title>
+</head>
+<body>
+    <h1 th:text="${message}">Message</h1>
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${equipmentList}">
+                <td th:text="${item.id}">1001</td>
+                <td th:text="${item.name}">Name</td>
+                <td th:text="${item.category}">COMPUTER</td>
+                <td th:text="${item.status}">AVAILABLE</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
