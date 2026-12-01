@@ -103,4 +103,27 @@ class EquipmentServiceTest {
 
         assertEquals(1003, fresh.getAllEquipment().get(2).getId());
     }
+
+    @Test
+    void shouldFindEquipmentById() {
+        service.addEquipment("Dell Latitude", Category.COMPUTER, Status.AVAILABLE);
+
+        assertEquals("Dell Latitude", service.getEquipmentById(1001).getName());
+    }
+
+    @Test
+    void shouldThrowWhenIdIsUnknown() {
+        assertThrows(EquipmentNotFoundException.class,
+                () -> service.getEquipmentById(5));
+    }
+
+    @Test
+    void shouldSearchByPartialNameIgnoringCase() {
+        service.addEquipment("Dell Latitude", Category.COMPUTER, Status.AVAILABLE);
+        service.addEquipment("Epson Projector", Category.PROJECTOR, Status.AVAILABLE);
+
+        assertEquals(1, service.searchByName("  DELL ").size());
+        assertEquals(2, service.searchByName("").size());
+        assertTrue(service.searchByName("zzz").isEmpty());
+    }
 }

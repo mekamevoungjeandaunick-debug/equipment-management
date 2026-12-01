@@ -9,9 +9,11 @@ import com.university.equipment.model.GenericEquipment;
 import com.university.equipment.model.Status;
 import com.university.equipment.repository.EquipmentRepository;
 
+import org.springframework.stereotype.Service;
+
 /**
  * Service layer: all business rules of the application live here.
- * It knows nothing about JavaFX, Swing or any other interface technology.
+ * It knows nothing about the web, JavaFX, Swing or any other interface technology.
  *
  * Rules:
  *  1. Equipment name is mandatory.
@@ -21,6 +23,7 @@ import com.university.equipment.repository.EquipmentRepository;
  *  5. Loaned equipment cannot be deleted.
  *  6. New equipment receives a unique ID.
  */
+@Service
 public class EquipmentService {
 
     private final EquipmentRepository repository;
@@ -90,5 +93,20 @@ public class EquipmentService {
         }
 
         repository.delete(id);
+    }
+
+    public Equipment getEquipmentById(int id) {
+        // findById throws EquipmentNotFoundException when the id is unknown
+        return repository.findById(id);
+    }
+
+    public List<Equipment> searchByName(String keyword) {
+
+        String normalized = keyword == null ? "" : keyword.trim().toLowerCase();
+
+        return getAllEquipment()
+                .stream()
+                .filter(e -> e.getName().toLowerCase().contains(normalized))
+                .toList();
     }
 }
