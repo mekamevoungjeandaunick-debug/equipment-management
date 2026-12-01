@@ -1,41 +1,44 @@
-# Equipment MVC (Chapter 5)
+# Equipment Management (Chapter 6: Spring Boot)
 
-The Chapter 4 JavaFX application refactored from "logic inside event handlers"
-to MVC and a layered architecture. The starting point is tagged
-`before-mvc-refactoring`.
+The Chapter 5 layered application moved to Spring Boot 4.2.0 (Java 21).
+Spring now creates the objects and injects their dependencies; the manual
+wiring of `Main.java` is gone. The starting point is tagged `before-spring-boot`.
 
-![MVC diagram](docs/mvc-diagram.png)
+## Packages
 
-## Layers
+| Package | Content |
+|---------|---------|
+| `model` | Equipment, GenericEquipment, Laptop, Projector, Category, Status |
+| `repository` | `EquipmentRepository`, `InMemoryEquipmentRepository` (`@Repository`) |
+| `service` | `EquipmentService` (`@Service`, all business rules) |
+| `controller` | `EquipmentWebController` (`@RestController`), `EquipmentPageController` (`@Controller`) |
+| `config` | `SampleDataLoader` fills 3 sample items at startup |
+| `ioc` | Small IoC demo: manual version and Spring version of the same example |
 
-| Layer | Classes | Responsibility |
-|-------|---------|----------------|
-| View | `gui.javafx.EquipmentFxView`, `equipment-view.fxml`, `equipment.css` | Displays data, reads input, live search, forwards events |
-| View contract | `gui.javafx.EquipmentView` | Interface the controller uses to talk to any view |
-| Controller | `gui.javafx.EquipmentController` | Calls the service, tells the view what to show |
-| Service | `service.EquipmentService` | All business rules |
-| Repository | `repository.EquipmentRepository`, `InMemoryEquipmentRepository` | Storage |
-| Model | `model.*` | Equipment, Category, Status |
-| Wiring | `gui.javafx.Main` | Creates the objects by hand (constructor injection) |
+## Run
 
-## Business rules (in the service only)
+```
+mvn spring-boot:run
+mvn test
+```
 
-1. Equipment name is mandatory.
-2. Names are unique, ignoring letter case and surrounding spaces.
-3. Category and status are mandatory.
-4. Equipment must exist before deletion.
-5. Loaned equipment cannot be deleted.
-6. New equipment receives a unique id (highest existing id + 1).
+Spring Security is on the classpath, so every URL asks for a login first.
+Development credentials (in `application.properties`): user `admin`,
+password `admin123`. Replace them in the security chapter.
 
-## Commands
+## Endpoints (GET)
 
-| Action | Command |
-|--------|---------|
-| Run the tests | `mvn test` |
-| Run the application | `mvn javafx:run` |
+| URL | Result |
+|-----|--------|
+| `/hello` | Hello, Spring Boot! |
+| `/equipment` | One line per equipment |
+| `/equipment?name=dell` | Equipment whose name contains "dell" |
+| `/equipment/1001` | Details of equipment 1001 |
+| `/equipment/9999` | HTTP 404 with a message |
+| `/search?name=epson` | Search with `@RequestParam` |
+| `/equipment-page` | HTML page rendered by Thymeleaf |
 
-## Tests
+## Git workflow
 
-The service is tested with `FakeEquipmentRepository` and the controller with a
-fake view, so no window is needed. The sample data loaded by `Main` contains a
-loaned projector (1002), which is useful to see rule 5 in the interface.
+Each part was developed on a feature branch (`feature/ioc-demo`,
+`feature/spring-annotations`, `feature/web-controller`) and merged into `main`.
