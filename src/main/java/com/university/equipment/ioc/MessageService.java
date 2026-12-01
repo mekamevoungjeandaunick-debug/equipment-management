@@ -1,5 +1,8 @@
 package com.university.equipment.ioc;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class MessageService {
 
     private final MessageRepository repository;
