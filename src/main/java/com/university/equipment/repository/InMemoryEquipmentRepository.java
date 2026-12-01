@@ -10,6 +10,9 @@ import com.university.equipment.model.Category;
 import com.university.equipment.model.Equipment;
 import com.university.equipment.model.Status;
 
+import org.springframework.stereotype.Repository;
+
+@Repository
 public class InMemoryEquipmentRepository
         implements EquipmentRepository {
 
