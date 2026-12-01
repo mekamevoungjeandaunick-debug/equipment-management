@@ -14,7 +14,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.university.equipment.gui.javafx.EquipmentController">
+            fx:controller="com.university.equipment.gui.javafx.EquipmentFxView">
 
     <top>
         <VBox spacing="10" styleClass="header-box">
@@ -54,15 +54,15 @@
                            GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                 <Label text="Category:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="categoryComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <ComboBox fx:id="categoryCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
                 <Label text="Status:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="statusComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <ComboBox fx:id="statusCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
             </GridPane>
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Button text="Add" onAction="#handleAdd" styleClass="primary-button"/>
-                <Button text="Delete" onAction="#handleDelete" styleClass="danger-button"/>
-                <Button text="Refresh" onAction="#handleRefresh"/>
+                <Button text="Add" onAction="#addEquipment" styleClass="primary-button"/>
+                <Button text="Delete" onAction="#deleteEquipment" styleClass="danger-button"/>
+                <Button text="Refresh" onAction="#refreshEquipment"/>
                 <Label fx:id="selectedLabel" text="No equipment selected"/>
             </HBox>
         </VBox>
